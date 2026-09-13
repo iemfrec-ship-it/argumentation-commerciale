@@ -1,1 +1,947 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Sales Pitch Challenge - Argumentation commerciale</title><style>  * { box-sizing: border-box; }  body {    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;    margin: 0;    background: linear-gradient(180deg, #f5f5f7 0%, #eceef1 100%);    color: #1d1d1f;    min-height: 100vh;  }  header {    background: linear-gradient(135deg, #000000 0%, #1d1d1f 60%, #2c2c2e 100%);    color: #fff;    padding: 22px 20px;    text-align: center;    box-shadow: 0 2px 12px rgba(0,0,0,0.25);  }  header h1 { margin: 0; font-size: 24px; letter-spacing: -0.02em; font-weight: 600; }  header p { margin: 6px 0 0; font-size: 13px; color: #a1a1a6; letter-spacing: 0.02em; }  .screen {    max-width: 860px;    margin: 28px auto;    padding: 32px;    background: #ffffff;    border-radius: 18px;    box-shadow: 0 8px 30px rgba(0,0,0,0.08);    border: 1px solid rgba(0,0,0,0.04);  }  .hidden { display: none !important; }  h2 { margin-top: 0; font-size: 21px; font-weight: 600; letter-spacing: -0.01em; color: #1d1d1f; }  h3 { font-size: 16px; font-weight: 600; color: #1d1d1f; }  input[type="text"], select {    width: 100%;    padding: 12px 14px;    margin: 6px 0 16px;    border: 1px solid #d2d2d7;    border-radius: 10px;    font-size: 15px;    font-family: inherit;    background: #fafafa;    transition: border-color 0.15s, box-shadow 0.15s;  }  input[type="text"]:focus, select:focus {    outline: none;    border-color: #0071e3;    box-shadow: 0 0 0 3px rgba(0,113,227,0.15);    background: #fff;  }  label {    font-weight: 600;    font-size: 13px;    color: #515154;    text-transform: uppercase;    letter-spacing: 0.03em;  }  button {    background: linear-gradient(135deg, #0071e3, #0058b0);    color: #fff;    border: none;    padding: 12px 20px;    border-radius: 10px;    font-size: 14px;    font-weight: 600;    cursor: pointer;    margin: 4px 4px 4px 0;    transition: transform 0.12s, box-shadow 0.12s, opacity 0.12s;    box-shadow: 0 2px 8px rgba(0,113,227,0.3);  }  button:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,113,227,0.4); }  button:disabled { background: #d2d2d7; box-shadow: none; cursor: not-allowed; color: #86868b; }  button.secondary { background: #f5f5f7; color: #1d1d1f; box-shadow: none; border: 1px solid #d2d2d7; }  button.secondary:hover { background: #ebebed; }  button.danger { background: #fff2f2; color: #d70015; box-shadow: none; border: 1px solid #f4c7c7; }  button.danger:hover { background: #ffe6e6; }  .code-box { display: flex; gap: 16px; flex-wrap: wrap; }  .code-block { flex: 1; min-width: 240px; border: 1px solid #e5e5e7; border-radius: 14px; padding: 20px; background: #fafafa; }  .id-inputs { display: flex; gap: 10px; align-items: center; }  .id-inputs input { width: 64px; text-align: center; text-transform: uppercase; font-weight: 600; letter-spacing: 0.05em; }  #floating-buttons {    position: fixed;    top: 100px;    right: 16px;    display: flex;    flex-direction: column;    gap: 10px;    z-index: 50;  }  #floating-buttons button, #floating-buttons a {    background: linear-gradient(135deg, #ff9f0a, #ff7a00);    color: #fff;    text-decoration: none;    font-weight: 600;    text-align: center;    padding: 12px 14px;    border-radius: 12px;    box-shadow: 0 4px 14px rgba(255,122,0,0.35);    font-size: 13px;    border: none;    cursor: pointer;    min-width: 130px;    transition: transform 0.12s;  }  #floating-buttons button:hover, #floating-buttons a:hover { transform: translateY(-1px); }  .modal {    position: fixed;    top: 0; left: 0; right: 0; bottom: 0;    background: rgba(0,0,0,0.55);    backdrop-filter: blur(4px);    display: flex;    align-items: center;    justify-content: center;    z-index: 100;    padding: 20px;  }  .modal-content {    background: #fff;    max-width: 620px;    width: 100%;    max-height: 82vh;    overflow-y: auto;    padding: 28px;    border-radius: 16px;    box-shadow: 0 20px 60px rgba(0,0,0,0.3);  }  .keyword-tag {    display: inline-block;    background: #eef2f7;    border: 1px solid #d0d7e2;    border-radius: 16px;    padding: 6px 12px;    margin: 4px;    font-size: 13px;    font-weight: 500;    color: #1d1d1f;  }  .progress {    background: linear-gradient(135deg, #eef7ff, #e3f0ff);    border: 1px solid #cfe4fb;    border-radius: 12px;    padding: 14px;    font-weight: 600;    margin-bottom: 18px;    text-align: center;    color: #0058b0;    font-size: 15px;  }  .card-nav {    display: flex;    justify-content: space-between;    align-items: center;    margin-bottom: 14px;    padding-bottom: 10px;    border-bottom: 1px solid #eee;  }  #arg-position { font-weight: 600; color: #515154; font-size: 13px; }  footer { text-align: center; font-size: 12px; color: #86868b; padding: 24px; }  .warning { color: #d70015; font-size: 13px; margin-top: -10px; margin-bottom: 12px; font-weight: 500; }  .hint { color: #515154; font-size: 13px; margin-top: -10px; margin-bottom: 12px; }  .resume-banner {    background: linear-gradient(135deg, #eafaf0, #e0f7e9);    border: 1px solid #b9e8c9;    border-radius: 12px;    padding: 12px 16px;    font-size: 13px;    color: #1a7a3f;    margin-bottom: 18px;    font-weight: 500;  }  .scenario-box {    background: #fafafa;    border-left: 4px solid #0071e3;    border-radius: 0 10px 10px 0;    padding: 18px;    font-size: 14px;    line-height: 1.6;    margin-bottom: 16px;    font-style: italic;    color: #333336;  }  .product-grid {    display: grid;    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));    gap: 16px;    margin-top: 10px;  }  .product-card {    border: 2px solid #e5e5e7;    border-radius: 14px;    padding: 20px;    cursor: pointer;    background: #fafafa;    transition: border-color 0.15s, transform 0.12s, box-shadow 0.12s;    text-align: center;  }  .product-card:hover {    border-color: #0071e3;    transform: translateY(-2px);    box-shadow: 0 6px 16px rgba(0,113,227,0.15);  }  .product-card h3 { margin: 0 0 6px; font-size: 17px; }  .product-card p { margin: 0; font-size: 12px; color: #86868b; }  .product-admin-card {    border: 1px solid #e5e5e7;    border-radius: 12px;    padding: 16px 18px;    margin-bottom: 14px;    background: #fafafa;  }  .product-admin-card h3 { margin: 0 0 8px; }  .product-admin-card .kw-mini { font-size: 12px; color: #515154; }  .access-code-badge {    display: inline-block;    background: #0058b0;    color: #fff;    font-weight: 700;    letter-spacing: 0.06em;    padding: 4px 10px;    border-radius: 8px;    font-size: 13px;    margin-left: 8px;  }  .instructions-box {    background: #fff9eb;    border: 1px solid #f5deb0;    border-radius: 12px;    padding: 16px 18px;    font-size: 13px;    line-height: 1.6;    margin-top: 18px;  }  #print-report { display: none; }  @media print {    header, footer, #floating-buttons, .screen, .modal { display: none !important; }    #print-report {      display: block !important;      font-family: Arial, sans-serif;      padding: 20px;    }    #print-report h2 { border-bottom: 2px solid #000; padding-bottom: 6px; }    #print-report .arg-card { border: 1px solid #999; border-radius: 6px; padding: 10px; margin-bottom: 10px; page-break-inside: avoid; }  }  @media (max-width: 600px) {    .screen { padding: 20px; margin: 16px; }    #floating-buttons { top: auto; bottom: 16px; right: 16px; flex-direction: row; }  }</style></head><body><header>  <h1>Sales Pitch Challenge</h1>  <p>SALES REPRESENTATIVE TRAINING &middot; ARGUMENTATION COMMERCIALE</p></header><div id="screen-home" class="screen">  <h2>Acces a l'application</h2>  <div class="code-box">    <div class="code-block">      <label>Espace eleve</label>      <p style="font-size:13px;color:#515154;margin-top:0;">Commence par renseigner ton identifiant, ta filiere et ta classe.</p>      <button id="btn-student-enter">Commencer</button>    </div>    <div class="code-block">      <label>Espace professeur</label>      <input type="text" id="teacher-code-input" placeholder="Code professeur">      <button id="btn-teacher-enter">Entrer</button>      <div id="teacher-code-error" class="warning hidden">Code incorrect.</div>    </div>  </div>  <button class="secondary" id="btn-show-rgpd-home">Protection des donnees personnelles</button></div><div id="screen-teacher" class="screen hidden">  <h2>Espace professeur</h2>  <h3>Produits actuellement configures</h3>  <div id="product-admin-list"></div>  <div class="instructions-box">    <strong>Pour ajouter un nouveau produit :</strong> reviens dans la conversation avec Claude    ou ce fichier a ete cree, et transmets les infos suivantes : 1) le nom du produit,    2) le code d'acces reserve a ce produit, 3) le scenario commercial complet, 4) le lien vers le    site du produit, 5) la liste de mots-cles d'aide, 6) le nombre d'arguments attendus.    Claude mettra a jour le tableau PRODUCTS dans le fichier et te renverra la version complete.  </div>  <button class="secondary" id="btn-teacher-back">Retour a l'accueil</button></div><div id="screen-login" class="screen hidden">  <h2>Identification</h2>  <label>2 premieres lettres du prenom et du nom</label>  <div class="id-inputs">    <input type="text" id="id-first" maxlength="2">    <span>-</span>    <input type="text" id="id-last" maxlength="2">  </div>  <label>Filiere</label>  <input type="text" id="id-filiere" placeholder="Ex: MCO, NDRC, AEPA...">  <label>Classe</label>  <input type="text" id="id-classe" placeholder="Ex: 1ere MCO 1">  <button id="btn-login-validate">Continuer</button>  <button class="secondary" id="btn-login-back">Retour a l'accueil</button>  <div id="login-error" class="warning hidden">Merci de remplir tous les champs (2 lettres exactement pour prenom/nom).</div></div><div id="screen-product-select" class="screen hidden">  <h2>Choisis ton produit</h2>  <p>Selectionne le produit sur lequel tu vas travailler ton argumentaire commercial.</p>  <div class="product-grid" id="product-select-grid"></div>  <button class="secondary" id="btn-product-back" style="margin-top:16px;">Retour</button></div><div id="screen-access-code" class="screen hidden">  <h2>Code d'acces</h2>  <p>Saisis le code d'acces donne par ton professeur pour <strong id="access-code-product-name"></strong>.</p>  <input type="text" id="access-code-input" placeholder="Code d'acces">  <button id="btn-access-code-validate">Valider</button>  <button class="secondary" id="btn-access-code-back">Retour au choix du produit</button>  <div id="access-code-error" class="warning hidden">Code incorrect.</div></div><div id="screen-app" class="screen hidden">  <div id="floating-buttons">    <button id="btn-open-situation">Situation</button>    <button id="btn-open-keywords">Mots-cles</button>    <a id="btn-open-product-link" href="#" target="_blank" rel="noopener">Site produit</a>  </div>  <div id="resume-banner" class="resume-banner hidden">    Ta progression precedente a ete retrouvee et rechargee automatiquement.  </div>  <button class="danger" id="btn-clear-progress" style="margin-bottom:16px;">Recommencer a zero</button>  <div id="step-role" class="step">    <h2>Step 1 - Prepare your pitch</h2>    <p>Answer with <strong>keywords only</strong> (no full sentences).</p>    <label>My role</label>    <input type="text" id="role-role">    <label>My customer</label>    <input type="text" id="role-customer">    <label>The customer's needs</label>    <input type="text" id="role-needs">    <label>My objective</label>    <input type="text" id="role-objective">    <div id="role-warning" class="warning hidden">      Merci de repondre avec des mots-cles uniquement (5 mots maximum par case).    </div>    <button id="btn-role-validate">Valider et continuer</button>  </div>  <div id="step-arguments" class="step hidden">    <h2>Step 2 - Build your arguments</h2>    <div class="progress" id="progress-label">Arguments completed : 0 / 12</div>    <div class="card-nav">      <button class="secondary" id="btn-prev-arg">&laquo; Retour</button>      <span id="arg-position">Argument 1 / 1</span>      <button class="secondary" id="btn-next-arg">Suivant &raquo;</button>    </div>    <label>Data (from the website)</label>    <input type="text" id="arg-data">    <label>Customer's benefit</label>    <input type="text" id="arg-benefit">    <label>Commercial argument</label>    <input type="text" id="arg-argument">    <label>Vocab</label>    <input type="text" id="arg-vocab">    <button id="btn-add-arg">+ Nouvel argument</button>    <button class="secondary" id="btn-back-to-role">Retour Step 1</button>    <hr style="border:none;border-top:1px solid #eee;margin:20px 0;">    <button id="btn-finalize">Valider et telecharger le PDF</button>    <div id="finalize-warning" class="hint hidden">      Tu peux telecharger ton PDF a tout moment. Seuls les arguments complets (data + benefit + argument + vocab remplis) y figureront.    </div>  </div></div><div id="modal-situation" class="modal hidden">  <div class="modal-content">    <h2>Commercial situation</h2>    <div class="scenario-box" id="modal-situation-text"></div>    <button id="btn-close-situation">Fermer</button>  </div></div><div id="modal-keywords" class="modal hidden">  <div class="modal-content">    <h2>Mots-cles d'aide</h2>    <p><strong>Ces mots sont une aide, pas la finalite du travail.</strong> Ton argumentaire doit rester    VENDEUR, CONVAINCANT ET ARGUMENTE, pas une simple liste de mots recopies.</p>    <div id="keyword-list"></div>    <button id="btn-close-keywords">Fermer</button>  </div></div><div id="screen-rgpd" class="screen hidden">  <h2>Protection des donnees personnelles</h2>  <p>Cette application est un outil pedagogique developpe pour un usage en classe.</p>  <ul>    <li>Aucune donnee n'est transmise a un serveur externe : toutes les informations (identifiant, reponses, progression) restent uniquement dans la memoire locale de votre navigateur (localStorage), sur cet appareil.</li>    <li>Aucun cookie tiers, aucun traceur publicitaire, aucun appel a une API externe n'est utilise.</li>    <li>Les seules donnees saisies sont : les deux premieres lettres de votre prenom et de votre nom (utilisees uniquement pour generer un identifiant au format XX-YY, sans jamais collecter votre identite complete), votre filiere, votre classe, ainsi que vos reponses aux exercices.</li>    <li>Votre progression est desormais sauvegardee automatiquement dans le navigateur, ce qui vous permet de reprendre votre travail plus tard (par exemple le lendemain) sans tout recommencer, tant que vous utilisez le meme navigateur sur le meme appareil.</li>    <li>Ces donnees ne sont jamais envoyees a un serveur ; elles restent uniquement sur votre appareil et peuvent etre effacees a tout moment via le bouton "Recommencer a zero" ou en effacant les donnees de navigation.</li>    <li>Le PDF genere est cree localement dans votre navigateur ; il n'est envoye a personne automatiquement. C'est a vous de le transmettre a votre professeur.</li>  </ul>  <button class="secondary" id="btn-close-rgpd">Retour</button></div><div id="print-report"></div><footer>  Cree par C. Iemfre</footer><script>(function () {  var TEACHER_CODE = "0504";  var DEFAULT_MIN_ARGUMENTS = 12;  var STORAGE_PREFIX = "spc_";  /* ================================================================     PRODUCTS - configure ici les produits disponibles pour les eleves.     Pour ajouter un produit, ajouter un objet dans ce tableau avec :     id (unique, sans espace), name, accessCode, scenario, link,     keywords (tableau), minArguments.     ================================================================ */  var PRODUCTS = [    {      id: "ipad",      name: "iPad",      accessCode: "IPAD",      scenario: "I'm a sales representative at Apple. I'm meeting with a customer who is an English teacher and needs a tablet for both professional and personal use. This customer works at several schools and teaches 12 different classes. She also enjoys traveling and photography. She has children whom she always takes with her on trips. Prepare a sales pitch for this customer.",      link: "https://www.apple.com/fr/ipad-11/",      keywords: [        "powerful performance", "advanced technology", "high-quality display", "lightweight design",        "long battery life", "user-friendly interface", "fast and efficient", "innovative features",        "premium quality", "modern design", "easy to carry", "versatile device",        "productivity tool", "creative possibilities", "seamless experience", "reliable technology",        "secure system", "excellent value for money", "professional solution", "sustainable product"      ],      minArguments: 12    },    {      id: "camping-usa",      name: "Camping in the USA",      accessCode: "USA",      scenario: "You are a sales representative at Hipcamp and you have a booth at the London Travel Show. You are promoting your campgrounds, as well as various types of accommodations. Outline your sales pitch to attract new customers and propose a communication strategy to attract international customers.",      link: "https://www.hipcamp.com/en-US/land/new-mexico-santa-fe-treehouse-camp-wilderness-preserve-1xmh1y2j?adults=1&children=0",      keywords: [        "comfort", "nature", "adventure", "luxury", "affordable", "family-friendly", "pet-friendly",        "eco-friendly", "peaceful", "breathtaking views", "outdoor activities", "campfire",        "national parks", "unique experience", "unforgettable memories"      ],      minArguments: 12    },    {      id: "airfryer",      name: "AirFryer",      accessCode: "STUDENT",      scenario: "You are a sales representative at Tesco. You are serving a couple whose daughter is going to study in London and will be living in a student dorm. The mother would like to buy her an AirFryer, but the father is skeptical and prefers more traditional cooking methods. Prepare your arguments to convince the father.",      link: "https://www.tesco.com/shop/en-GB/products/330702848?seller=trn:tesco:seller:uuid:85e48ed9-350c-4798-b021-faa4127b47d8",      keywords: [        "easy to use", "healthy cooking", "fast cooking", "energy-saving", "crispy food", "oil-free",        "versatile", "time-saving", "large capacity", "compact design", "easy to clean", "touchscreen",        "multiple cooking modes", "affordable", "perfect for families"      ],      minArguments: 12    },    {      id: "smartwatch",      name: "Smartwatch",      accessCode: "RETIREMENT",      scenario: "You are a sales representative at Tag Heuer. You are meeting with a representative from the works council who is looking for a retirement gift for one of the company's executives. He is interested in watches but hasn't really decided on a brand or model yet. You suggest this model to him. Present your sales pitch.",      link: "https://www.tagheuer.com/gb/en/smartwatches/collections/tag-heuer-connected/40-mm/SBT8010.BA0002.html",      keywords: [        "luxury", "premium design", "Swiss craftsmanship", "prestige", "exclusive", "high performance",        "advanced features", "elegant", "durable", "customizable", "fitness tracking", "GPS",        "long battery life", "status symbol", "investment quality"      ],      minArguments: 12    },    {      id: "waymo",      name: "Waymo - self-driving car",      accessCode: "CARS",      scenario: "You are a sales representative at Waymo, a manufacturer of autonomous vehicles in the United States. You are attending a technology trade show and presenting the benefits of your flagship product: the self-driving car, which is already in use in Los Angeles, for example. Your goal is to convince investors to expand the commercialization of these autonomous vehicles.",      link: "https://waymo.com/",      keywords: [        "autonomous driving", "cutting-edge technology", "safety", "convenience", "stress-free travel",        "eco-friendly", "reliable", "innovative", "time-saving", "24/7 availability", "smart navigation",        "comfortable", "accessible", "futuristic", "efficient"      ],      minArguments: 12    },    {      id: "fuze",      name: "Fuze - Charging station",      accessCode: "FUZE",      scenario: "You are a sales representative at Fuze. You are attending the Innovation and Technology Fair and presenting the benefits of your flagship product—mobile charging stations. Your goal is to convince municipalities of the value of this product for both residents and tourists.",      link: "https://www.chargefuze.com/",      keywords: [        "wireless charging", "fast charging", "portable", "compact", "convenient",        "multi-device compatibility", "lightweight", "travel-friendly", "powerful battery",        "sleek design", "reliable", "cable-free", "long-lasting", "easy to use", "essential gadget"      ],      minArguments: 12    }  ];  var student = { first: "", last: "", filiere: "", classe: "" };  var roleData = { role: "", customer: "", needs: "", objective: "" };  var argumentsList = [ { data: "", benefit: "", argument: "", vocab: "" } ];  var currentArgIndex = 0;  var selectedProduct = null;  var roleStepDone = false;  function $(id) { return document.getElementById(id); }  function show(id) { $(id).classList.remove("hidden"); }  function hide(id) { $(id).classList.add("hidden"); }  function showScreen(id) {    var screens = ["screen-home", "screen-teacher", "screen-login", "screen-product-select", "screen-access-code", "screen-app", "screen-rgpd"];    for (var i = 0; i < screens.length; i++) {      if (screens[i] === id) { show(screens[i]); } else { hide(screens[i]); }    }  }  function getMinArgs(product) {    if (product.minArguments && product.minArguments > 0) { return product.minArguments; }    return DEFAULT_MIN_ARGUMENTS;  }  function getStorageKey() {    var raw = STORAGE_PREFIX + selectedProduct.id + "_" +      student.first + student.last + "_" +      student.filiere.toUpperCase() + "_" + student.classe.toUpperCase();    return raw.replace(/\s+/g, "");  }  function saveProgress() {    try {      var data = {        roleData: roleData,        argumentsList: argumentsList,        currentArgIndex: currentArgIndex,        roleStepDone: roleStepDone      };      localStorage.setItem(getStorageKey(), JSON.stringify(data));    } catch (e) {}  }  function loadProgress() {    try {      var raw = localStorage.getItem(getStorageKey());      if (!raw) { return null; }      return JSON.parse(raw);    } catch (e) {      return null;    }  }  function clearProgressStorage() {    try {      localStorage.removeItem(getStorageKey());    } catch (e) {}  }  $("btn-student-enter").addEventListener("click", function () {    showScreen("screen-login");  });  $("btn-teacher-enter").addEventListener("click", function () {    var val = $("teacher-code-input").value.trim();    if (val === TEACHER_CODE) {      hide("teacher-code-error");      renderProductAdminList();      showScreen("screen-teacher");    } else {      show("teacher-code-error");    }  });  $("btn-show-rgpd-home").addEventListener("click", function () { showScreen("screen-rgpd"); });  $("btn-teacher-back").addEventListener("click", function () { showScreen("screen-home"); });  $("btn-close-rgpd").addEventListener("click", function () { showScreen("screen-home"); });  $("btn-login-back").addEventListener("click", function () { showScreen("screen-home"); });  $("btn-product-back").addEventListener("click", function () { showScreen("screen-login"); });  $("btn-access-code-back").addEventListener("click", function () {    hide("access-code-error");    $("access-code-input").value = "";    renderProductSelect();    showScreen("screen-product-select");  });  function renderProductAdminList() {    var container = $("product-admin-list");    container.innerHTML = "";    for (var i = 0; i < PRODUCTS.length; i++) {      var p = PRODUCTS[i];      var card = document.createElement("div");      card.className = "product-admin-card";      var kw = p.keywords.join(", ");      card.innerHTML =        "<h3>" + escapeHtml(p.name) + " <span class=\"access-code-badge\">" + escapeHtml(p.accessCode) + "</span></h3>" +        "<p><strong>Scenario :</strong> " + escapeHtml(p.scenario) + "</p>" +        "<p><strong>Lien :</strong> " + escapeHtml(p.link) + "</p>" +        "<p class=\"kw-mini\"><strong>Mots-cles :</strong> " + escapeHtml(kw) + "</p>" +        "<p class=\"kw-mini\"><strong>Arguments attendus :</strong> " + getMinArgs(p) + "</p>";      container.appendChild(card);    }  }  function renderProductSelect() {    var grid = $("product-select-grid");    grid.innerHTML = "";    for (var i = 0; i < PRODUCTS.length; i++) {      (function (product) {        var card = document.createElement("div");        card.className = "product-card";        card.innerHTML = "<h3>" + escapeHtml(product.name) + "</h3><p>" + getMinArgs(product) + " arguments attendus</p>";        card.addEventListener("click", function () {          selectedProduct = product;          $("access-code-product-name").textContent = product.name;          $("access-code-input").value = "";          hide("access-code-error");          showScreen("screen-access-code");        });        grid.appendChild(card);      })(PRODUCTS[i]);    }  }  $("btn-login-validate").addEventListener("click", function () {    var first = $("id-first").value.trim().toUpperCase();    var last = $("id-last").value.trim().toUpperCase();    var filiere = $("id-filiere").value.trim();    var classe = $("id-classe").value.trim();    if (first.length !== 2 || last.length !== 2 || filiere === "" || classe === "") {      show("login-error");      return;    }    hide("login-error");    student.first = first;    student.last = last;    student.filiere = filiere;    student.classe = classe;    renderProductSelect();    showScreen("screen-product-select");  });  $("btn-access-code-validate").addEventListener("click", function () {    var val = $("access-code-input").value.trim().toUpperCase();    if (!selectedProduct || val !== selectedProduct.accessCode.toUpperCase()) {      show("access-code-error");      return;    }    hide("access-code-error");    var saved = loadProgress();    if (saved) {      roleData = saved.roleData || { role: "", customer: "", needs: "", objective: "" };      argumentsList = (saved.argumentsList && saved.argumentsList.length > 0) ?        saved.argumentsList : [ { data: "", benefit: "", argument: "", vocab: "" } ];      currentArgIndex = saved.currentArgIndex || 0;      if (currentArgIndex >= argumentsList.length) { currentArgIndex = 0; }      roleStepDone = !!saved.roleStepDone;      $("role-role").value = roleData.role;      $("role-customer").value = roleData.customer;      $("role-needs").value = roleData.needs;      $("role-objective").value = roleData.objective;      applyProductToApp();      showScreen("screen-app");      renderKeywords();      show("resume-banner");      if (roleStepDone) {        hide("step-role");        show("step-arguments");        renderArgumentCard();      } else {        show("step-role");        hide("step-arguments");      }    } else {      resetSession();      applyProductToApp();      showScreen("screen-app");      renderKeywords();      hide("resume-banner");    }  });  $("btn-clear-progress").addEventListener("click", function () {    var confirmed = window.confirm("Es-tu sur de vouloir effacer ta progression et repartir de zero ?");    if (!confirmed) { return; }    clearProgressStorage();    resetSession();    hide("resume-banner");  });  function resetSession() {    roleData = { role: "", customer: "", needs: "", objective: "" };    argumentsList = [ { data: "", benefit: "", argument: "", vocab: "" } ];    currentArgIndex = 0;    roleStepDone = false;    $("role-role").value = "";    $("role-customer").value = "";    $("role-needs").value = "";    $("role-objective").value = "";    hide("step-arguments");    show("step-role");    show("finalize-warning");  }  function applyProductToApp() {    $("modal-situation-text").textContent = selectedProduct.scenario;    $("btn-open-product-link").href = selectedProduct.link;    show("finalize-warning");  }  $("btn-open-situation").addEventListener("click", function () { show("modal-situation"); });  $("btn-close-situation").addEventListener("click", function () { hide("modal-situation"); });  $("btn-open-keywords").addEventListener("click", function () { show("modal-keywords"); });  $("btn-close-keywords").addEventListener("click", function () { hide("modal-keywords"); });  function renderKeywords() {    var container = $("keyword-list");    container.innerHTML = "";    var kws = selectedProduct.keywords;    for (var i = 0; i < kws.length; i++) {      var tag = document.createElement("span");      tag.className = "keyword-tag";      tag.textContent = kws[i];      container.appendChild(tag);    }  }  function countWords(str) {    var trimmed = str.trim();    if (trimmed === "") { return 0; }    return trimmed.split(/\s+/).length;  }  $("btn-role-validate").addEventListener("click", function () {    var role = $("role-role").value.trim();    var customer = $("role-customer").value.trim();    var needs = $("role-needs").value.trim();    var objective = $("role-objective").value.trim();    if (role === "" || customer === "" || needs === "" || objective === "") {      show("role-warning");      return;    }    if (countWords(role) > 5 || countWords(customer) > 5 || countWords(needs) > 5 || countWords(objective) > 5) {      show("role-warning");      return;    }    hide("role-warning");    roleData.role = role;    roleData.customer = customer;    roleData.needs = needs;    roleData.objective = objective;    roleStepDone = true;    saveProgress();    hide("step-role");    show("step-arguments");    renderArgumentCard();  });  $("btn-back-to-role").addEventListener("click", function () {    roleStepDone = false;    saveProgress();    hide("step-arguments");    show("step-role");  });  function saveCurrentArgFields() {    argumentsList[currentArgIndex].data = $("arg-data").value.trim();    argumentsList[currentArgIndex].benefit = $("arg-benefit").value.trim();    argumentsList[currentArgIndex].argument = $("arg-argument").value.trim();    argumentsList[currentArgIndex].vocab = $("arg-vocab").value.trim();  }  function loadArgFields() {    var a = argumentsList[currentArgIndex];    $("arg-data").value = a.data;    $("arg-benefit").value = a.benefit;    $("arg-argument").value = a.argument;    $("arg-vocab").value = a.vocab;  }  function countCompleteArguments() {    var count = 0;    for (var i = 0; i < argumentsList.length; i++) {      var a = argumentsList[i];      if (a.data !== "" && a.benefit !== "" && a.argument !== "" && a.vocab !== "") {        count++;      }    }    return count;  }  function renderArgumentCard() {    loadArgFields();    $("arg-position").textContent = "Argument " + (currentArgIndex + 1) + " / " + argumentsList.length;    $("btn-prev-arg").disabled = (currentArgIndex === 0);    $("btn-next-arg").disabled = (currentArgIndex === argumentsList.length - 1);    var completed = countCompleteArguments();    var minArgs = getMinArgs(selectedProduct);    $("progress-label").textContent = "Arguments completed : " + completed + " / " + minArgs;  }  $("btn-prev-arg").addEventListener("click", function () {    saveCurrentArgFields();    saveProgress();    if (currentArgIndex > 0) { currentArgIndex--; }    renderArgumentCard();  });  $("btn-next-arg").addEventListener("click", function () {    saveCurrentArgFields();    saveProgress();    if (currentArgIndex < argumentsList.length - 1) { currentArgIndex++; }    renderArgumentCard();  });  $("btn-add-arg").addEventListener("click", function () {    saveCurrentArgFields();    argumentsList.push({ data: "", benefit: "", argument: "", vocab: "" });    currentArgIndex = argumentsList.length - 1;    saveProgress();    renderArgumentCard();  });  ["arg-data", "arg-benefit", "arg-argument", "arg-vocab"].forEach(function (id) {    $(id).addEventListener("input", function () {      saveCurrentArgFields();      saveProgress();      var completed = countCompleteArguments();      var minArgs = getMinArgs(selectedProduct);      $("progress-label").textContent = "Arguments completed : " + completed + " / " + minArgs;    });  });  $("btn-finalize").addEventListener("click", function () {    saveCurrentArgFields();    saveProgress();    buildPrintReport();    window.print();  });  function buildPrintReport() {    var container = $("print-report");    container.innerHTML = "";    var title = document.createElement("h2");    title.textContent = selectedProduct.name + " Sales Pitch - Preparation";    container.appendChild(title);    var info = document.createElement("p");    info.textContent = "Student ID: " + student.first + "-" + student.last +      " | Filiere: " + student.filiere + " | Classe: " + student.classe +      " | Product: " + selectedProduct.name;    container.appendChild(info);    var roleSection = document.createElement("div");    roleSection.innerHTML =      "<p><strong>My role:</strong> " + escapeHtml(roleData.role) + "</p>" +      "<p><strong>My customer:</strong> " + escapeHtml(roleData.customer) + "</p>" +      "<p><strong>The customer's needs:</strong> " + escapeHtml(roleData.needs) + "</p>" +      "<p><strong>My objective:</strong> " + escapeHtml(roleData.objective) + "</p>";    container.appendChild(roleSection);    var argTitle = document.createElement("h3");    argTitle.textContent = "Arguments";    container.appendChild(argTitle);    var validArgs = argumentsList.filter(function (a) {      return a.data !== "" && a.benefit !== "" && a.argument !== "" && a.vocab !== "";    });    for (var i = 0; i < validArgs.length; i++) {      var a = validArgs[i];      var card = document.createElement("div");      card.className = "arg-card";      card.innerHTML =        "<p><strong>Argument " + (i + 1) + "</strong></p>" +        "<p><em>Data:</em> " + escapeHtml(a.data) + "</p>" +        "<p><em>Customer's benefit:</em> " + escapeHtml(a.benefit) + "</p>" +        "<p><em>Commercial argument:</em> " + escapeHtml(a.argument) + "</p>" +        "<p><em>Vocab:</em> " + escapeHtml(a.vocab) + "</p>";      container.appendChild(card);    }  }  function escapeHtml(str) {    var div = document.createElement("div");    div.textContent = str;    return div.innerHTML;  }})();</script></body></html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales Pitch Challenge - Argumentation commerciale</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    margin: 0;
+    background: linear-gradient(180deg, #f5f5f7 0%, #eceef1 100%);
+    color: #1d1d1f;
+    min-height: 100vh;
+  }
+  header {
+    background: linear-gradient(135deg, #000000 0%, #1d1d1f 60%, #2c2c2e 100%);
+    color: #fff;
+    padding: 22px 20px;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  }
+  header h1 { margin: 0; font-size: 24px; letter-spacing: -0.02em; font-weight: 600; }
+  header p { margin: 6px 0 0; font-size: 13px; color: #a1a1a6; letter-spacing: 0.02em; }
+  .screen {
+    max-width: 860px;
+    margin: 28px auto;
+    padding: 32px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+  .hidden { display: none !important; }
+  h2 { margin-top: 0; font-size: 21px; font-weight: 600; letter-spacing: -0.01em; color: #1d1d1f; }
+  h3 { font-size: 16px; font-weight: 600; color: #1d1d1f; }
+  input[type="text"], select {
+    width: 100%;
+    padding: 12px 14px;
+    margin: 6px 0 16px;
+    border: 1px solid #d2d2d7;
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: inherit;
+    background: #fafafa;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  input[type="text"]:focus, select:focus {
+    outline: none;
+    border-color: #0071e3;
+    box-shadow: 0 0 0 3px rgba(0,113,227,0.15);
+    background: #fff;
+  }
+  label {
+    font-weight: 600;
+    font-size: 13px;
+    color: #515154;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  label.optional-label::after { content: " (optionnel)"; text-transform: none; font-weight: 400; color: #86868b; font-size: 11px; }
+  button {
+    background: linear-gradient(135deg, #0071e3, #0058b0);
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 4px 4px 4px 0;
+    transition: transform 0.12s, box-shadow 0.12s, opacity 0.12s;
+    box-shadow: 0 2px 8px rgba(0,113,227,0.3);
+  }
+  button:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,113,227,0.4); }
+  button:disabled { background: #d2d2d7; box-shadow: none; cursor: not-allowed; color: #86868b; }
+  button.secondary { background: #f5f5f7; color: #1d1d1f; box-shadow: none; border: 1px solid #d2d2d7; }
+  button.secondary:hover { background: #ebebed; }
+  button.danger { background: #fff2f2; color: #d70015; box-shadow: none; border: 1px solid #f4c7c7; }
+  button.danger:hover { background: #ffe6e6; }
+  .code-box { display: flex; gap: 16px; flex-wrap: wrap; }
+  .code-block { flex: 1; min-width: 240px; border: 1px solid #e5e5e7; border-radius: 14px; padding: 20px; background: #fafafa; }
+  .id-inputs { display: flex; gap: 10px; align-items: center; }
+  .id-inputs input { width: 64px; text-align: center; text-transform: uppercase; font-weight: 600; letter-spacing: 0.05em; }
+  #floating-buttons {
+    position: fixed;
+    top: 100px;
+    right: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 50;
+  }
+  #floating-buttons button, #floating-buttons a {
+    background: linear-gradient(135deg, #ff9f0a, #ff7a00);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    text-align: center;
+    padding: 12px 14px;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(255,122,0,0.35);
+    font-size: 13px;
+    border: none;
+    cursor: pointer;
+    min-width: 130px;
+    transition: transform 0.12s;
+  }
+  #floating-buttons button:hover, #floating-buttons a:hover { transform: translateY(-1px); }
+  #btn-open-pdf {
+    background: linear-gradient(135deg, #34c759, #28a745) !important;
+    box-shadow: 0 4px 14px rgba(52,199,89,0.4) !important;
+  }
+  .modal {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+  }
+  .modal-content {
+    background: #fff;
+    max-width: 620px;
+    width: 100%;
+    max-height: 82vh;
+    overflow-y: auto;
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .keyword-tag {
+    display: inline-block;
+    background: #eef2f7;
+    border: 1px solid #d0d7e2;
+    border-radius: 16px;
+    padding: 6px 12px;
+    margin: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #1d1d1f;
+  }
+  .progress {
+    background: linear-gradient(135deg, #eef7ff, #e3f0ff);
+    border: 1px solid #cfe4fb;
+    border-radius: 12px;
+    padding: 14px;
+    font-weight: 600;
+    margin-bottom: 18px;
+    text-align: center;
+    color: #0058b0;
+    font-size: 15px;
+  }
+  .card-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+  }
+  #arg-position { font-weight: 600; color: #515154; font-size: 13px; }
+  footer { text-align: center; font-size: 12px; color: #86868b; padding: 24px; }
+  .warning { color: #d70015; font-size: 13px; margin-top: -10px; margin-bottom: 12px; font-weight: 500; }
+  .hint { color: #515154; font-size: 13px; margin-top: -10px; margin-bottom: 12px; }
+  .resume-banner {
+    background: linear-gradient(135deg, #eafaf0, #e0f7e9);
+    border: 1px solid #b9e8c9;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #1a7a3f;
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  .scenario-box {
+    background: #fafafa;
+    border-left: 4px solid #0071e3;
+    border-radius: 0 10px 10px 0;
+    padding: 18px;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    font-style: italic;
+    color: #333336;
+  }
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 10px;
+  }
+  .product-card {
+    border: 2px solid #e5e5e7;
+    border-radius: 14px;
+    padding: 20px;
+    cursor: pointer;
+    background: #fafafa;
+    transition: border-color 0.15s, transform 0.12s, box-shadow 0.12s;
+    text-align: center;
+  }
+  .product-card:hover {
+    border-color: #0071e3;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,113,227,0.15);
+  }
+  .product-card h3 { margin: 0 0 6px; font-size: 17px; }
+  .product-card p { margin: 0; font-size: 12px; color: #86868b; }
+  .product-admin-card {
+    border: 1px solid #e5e5e7;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    background: #fafafa;
+  }
+  .product-admin-card h3 { margin: 0 0 8px; }
+  .product-admin-card .kw-mini { font-size: 12px; color: #515154; }
+  .access-code-badge {
+    display: inline-block;
+    background: #0058b0;
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-left: 8px;
+  }
+  .instructions-box {
+    background: #fff9eb;
+    border: 1px solid #f5deb0;
+    border-radius: 12px;
+    padding: 16px 18px;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 18px;
+  }
+  #print-report { display: none; }
+  @media print {
+    header, footer, #floating-buttons, .screen, .modal { display: none !important; }
+    #print-report {
+      display: block !important;
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    #print-report h2 { border-bottom: 2px solid #000; padding-bottom: 6px; }
+    #print-report .arg-card { border: 1px solid #999; border-radius: 6px; padding: 10px; margin-bottom: 10px; page-break-inside: avoid; }
+  }
+  @media (max-width: 600px) {
+    .screen { padding: 20px; margin: 16px; }
+    #floating-buttons { top: auto; bottom: 16px; right: 16px; flex-direction: row; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Sales Pitch Challenge</h1>
+  <p>SALES REPRESENTATIVE TRAINING &middot; ARGUMENTATION COMMERCIALE</p>
+</header>
+
+<div id="screen-home" class="screen">
+  <h2>Acces a l'application</h2>
+  <div class="code-box">
+    <div class="code-block">
+      <label>Espace eleve</label>
+      <p style="font-size:13px;color:#515154;margin-top:0;">Commence par renseigner ton identifiant, ta filiere et ta classe.</p>
+      <button id="btn-student-enter">Commencer</button>
+    </div>
+    <div class="code-block">
+      <label>Espace professeur</label>
+      <input type="text" id="teacher-code-input" placeholder="Code professeur">
+      <button id="btn-teacher-enter">Entrer</button>
+      <div id="teacher-code-error" class="warning hidden">Code incorrect.</div>
+    </div>
+  </div>
+  <button class="secondary" id="btn-show-rgpd-home">Protection des donnees personnelles</button>
+</div>
+
+<div id="screen-teacher" class="screen hidden">
+  <h2>Espace professeur</h2>
+  <h3>Produits actuellement configures</h3>
+  <div id="product-admin-list"></div>
+  <div class="instructions-box">
+    <strong>Pour ajouter un nouveau produit :</strong> reviens dans la conversation avec Claude
+    ou ce fichier a ete cree, et transmets les infos suivantes : 1) le nom du produit,
+    2) le code d'acces reserve a ce produit, 3) le scenario commercial complet, 4) le lien vers le
+    site du produit, 5) la liste de mots-cles d'aide, 6) le nombre d'arguments attendus.
+    Claude mettra a jour le tableau PRODUCTS dans le fichier et te renverra la version complete.
+  </div>
+  <button class="secondary" id="btn-teacher-back">Retour a l'accueil</button>
+</div>
+
+<div id="screen-login" class="screen hidden">
+  <h2>Identification</h2>
+  <label>2 premieres lettres du prenom et du nom</label>
+  <div class="id-inputs">
+    <input type="text" id="id-first" maxlength="2">
+    <span>-</span>
+    <input type="text" id="id-last" maxlength="2">
+  </div>
+  <label>Filiere</label>
+  <input type="text" id="id-filiere" placeholder="Ex: MCO, NDRC, AEPA...">
+  <label>Classe</label>
+  <input type="text" id="id-classe" placeholder="Ex: 1ere MCO 1">
+  <button id="btn-login-validate">Continuer</button>
+  <button class="secondary" id="btn-login-back">Retour a l'accueil</button>
+  <div id="login-error" class="warning hidden">Merci de remplir tous les champs (2 lettres exactement pour prenom/nom).</div>
+</div>
+
+<div id="screen-product-select" class="screen hidden">
+  <h2>Choisis ton produit</h2>
+  <p>Selectionne le produit sur lequel tu vas travailler ton argumentaire commercial.</p>
+  <div class="product-grid" id="product-select-grid"></div>
+  <button class="secondary" id="btn-product-back" style="margin-top:16px;">Retour</button>
+</div>
+
+<div id="screen-access-code" class="screen hidden">
+  <h2>Code d'acces</h2>
+  <p>Saisis le code d'acces donne par ton professeur pour <strong id="access-code-product-name"></strong>.</p>
+  <input type="text" id="access-code-input" placeholder="Code d'acces">
+  <button id="btn-access-code-validate">Valider</button>
+  <button class="secondary" id="btn-access-code-back">Retour au choix du produit</button>
+  <div id="access-code-error" class="warning hidden">Code incorrect.</div>
+</div>
+
+<div id="screen-app" class="screen hidden">
+
+  <div id="floating-buttons">
+    <button id="btn-open-situation">Situation</button>
+    <button id="btn-open-keywords">Mots-cles</button>
+    <a id="btn-open-product-link" href="#" target="_blank" rel="noopener">Site produit</a>
+    <button id="btn-open-pdf">Telecharger PDF</button>
+  </div>
+
+  <div id="resume-banner" class="resume-banner hidden">
+    Ta progression precedente a ete retrouvee et rechargee automatiquement.
+  </div>
+
+  <button class="danger" id="btn-clear-progress" style="margin-bottom:16px;">Recommencer a zero</button>
+
+  <div id="step-role" class="step">
+    <h2>Step 1 - Prepare your pitch</h2>
+    <p>Answer with <strong>keywords only</strong> (no full sentences).</p>
+
+    <label>My role</label>
+    <input type="text" id="role-role">
+
+    <label>My customer</label>
+    <input type="text" id="role-customer">
+
+    <label>The customer's needs</label>
+    <input type="text" id="role-needs">
+
+    <label>My objective</label>
+    <input type="text" id="role-objective">
+
+    <div id="role-warning" class="warning hidden">
+      Merci de repondre avec des mots-cles uniquement (5 mots maximum par case).
+    </div>
+
+    <button id="btn-role-validate">Valider et continuer</button>
+  </div>
+
+  <div id="step-arguments" class="step hidden">
+    <h2>Step 2 - Build your arguments</h2>
+    <div class="progress" id="progress-label">Arguments completed : 0 / 12</div>
+
+    <div class="card-nav">
+      <button class="secondary" id="btn-prev-arg">&laquo; Retour</button>
+      <span id="arg-position">Argument 1 / 1</span>
+      <button class="secondary" id="btn-next-arg">Suivant &raquo;</button>
+    </div>
+
+    <label>Data (from the website)</label>
+    <input type="text" id="arg-data">
+
+    <label>Customer's benefit</label>
+    <input type="text" id="arg-benefit">
+
+    <label>Commercial argument</label>
+    <input type="text" id="arg-argument">
+
+    <label class="optional-label">Vocab</label>
+    <input type="text" id="arg-vocab">
+
+    <button id="btn-add-arg">+ Nouvel argument</button>
+    <button class="secondary" id="btn-back-to-role">Retour Step 1</button>
+
+    <hr style="border:none;border-top:1px solid #eee;margin:20px 0;">
+    <button id="btn-finalize">Valider et telecharger le PDF</button>
+    <div id="finalize-warning" class="hint hidden">
+      Tu peux telecharger ton PDF a tout moment (bouton flottant vert ou ce bouton). Un argument est valide des que Data, Customer's benefit et Commercial argument sont remplis (Vocab est optionnel).
+    </div>
+  </div>
+</div>
+
+<div id="modal-situation" class="modal hidden">
+  <div class="modal-content">
+    <h2>Commercial situation</h2>
+    <div class="scenario-box" id="modal-situation-text"></div>
+    <button id="btn-close-situation">Fermer</button>
+  </div>
+</div>
+
+<div id="modal-keywords" class="modal hidden">
+  <div class="modal-content">
+    <h2>Mots-cles d'aide</h2>
+    <p><strong>Ces mots sont une aide, pas la finalite du travail.</strong> Ton argumentaire doit rester
+    VENDEUR, CONVAINCANT ET ARGUMENTE, pas une simple liste de mots recopies.</p>
+    <div id="keyword-list"></div>
+    <button id="btn-close-keywords">Fermer</button>
+  </div>
+</div>
+
+<div id="screen-rgpd" class="screen hidden">
+  <h2>Protection des donnees personnelles</h2>
+  <p>Cette application est un outil pedagogique developpe pour un usage en classe. L'exercice est concu
+  pour se derouler sur plusieurs sessions (par exemple sur plusieurs jours ou plusieurs cours).</p>
+  <ul>
+    <li>Aucune donnee n'est transmise a un serveur externe : toutes les informations (identifiant, reponses, progression) restent uniquement dans la memoire locale de votre navigateur (localStorage), sur cet appareil.</li>
+    <li>Aucun cookie tiers, aucun traceur publicitaire, aucun appel a une API externe n'est utilise.</li>
+    <li>Les seules donnees saisies sont : les deux premieres lettres de votre prenom et de votre nom (utilisees uniquement pour generer un identifiant au format XX-YY, sans jamais collecter votre identite complete), votre filiere, votre classe, ainsi que vos reponses aux exercices.</li>
+    <li>Votre progression (Step 1 et Step 2, y compris tous les arguments deja saisis) est sauvegardee automatiquement dans le navigateur des que vous ecrivez quelque chose. En revenant plus tard avec les memes initiales et le meme produit, vous retrouverez exactement la ou vous vous etiez arrete, meme plusieurs jours apres.</li>
+    <li>Cette sauvegarde est strictement locale a l'appareil et au navigateur utilises : elle ne fonctionne pas si vous changez d'ordinateur ou de navigateur entre deux sessions.</li>
+    <li>Ces donnees ne sont jamais envoyees a un serveur ; elles restent uniquement sur votre appareil et peuvent etre effacees a tout moment via le bouton "Recommencer a zero" ou en effacant les donnees de navigation.</li>
+    <li>Le bouton PDF (en haut a droite, ou en bas de la page 2) permet de telecharger votre travail a tout moment, meme incomplet ; seuls les arguments valides (Data + Customer's benefit + Commercial argument remplis) y apparaissent. Le PDF est cree localement dans votre navigateur ; il n'est envoye a personne automatiquement. C'est a vous de le transmettre a votre professeur.</li>
+  </ul>
+  <button class="secondary" id="btn-close-rgpd">Retour</button>
+</div>
+
+<div id="print-report"></div>
+
+<footer>
+  Cree par C. Iemfre
+</footer>
+
+<script>
+(function () {
+
+  var TEACHER_CODE = "0504";
+  var DEFAULT_MIN_ARGUMENTS = 12;
+  var STORAGE_PREFIX = "spc_";
+
+  /* ================================================================
+     PRODUCTS - configure ici les produits disponibles pour les eleves.
+     Pour ajouter un produit, ajouter un objet dans ce tableau avec :
+     id (unique, sans espace), name, accessCode, scenario, link,
+     keywords (tableau), minArguments.
+     ================================================================ */
+  var PRODUCTS = [
+    {
+      id: "ipad",
+      name: "iPad",
+      accessCode: "IPAD",
+      scenario: "I'm a sales representative at Apple. I'm meeting with a customer who is an English teacher and needs a tablet for both professional and personal use. This customer works at several schools and teaches 12 different classes. She also enjoys traveling and photography. She has children whom she always takes with her on trips. Prepare a sales pitch for this customer.",
+      link: "https://www.apple.com/fr/ipad-11/",
+      keywords: [
+        "powerful performance", "advanced technology", "high-quality display", "lightweight design",
+        "long battery life", "user-friendly interface", "fast and efficient", "innovative features",
+        "premium quality", "modern design", "easy to carry", "versatile device",
+        "productivity tool", "creative possibilities", "seamless experience", "reliable technology",
+        "secure system", "excellent value for money", "professional solution", "sustainable product"
+      ],
+      minArguments: 12
+    },
+    {
+      id: "camping-usa",
+      name: "Camping in the USA",
+      accessCode: "USA",
+      scenario: "You are a sales representative at Hipcamp and you have a booth at the London Travel Show. You are promoting your campgrounds, as well as various types of accommodations. Outline your sales pitch to attract new customers and propose a communication strategy to attract international customers.",
+      link: "https://www.hipcamp.com/en-US/land/new-mexico-santa-fe-treehouse-camp-wilderness-preserve-1xmh1y2j?adults=1&children=0",
+      keywords: [
+        "comfort", "nature", "adventure", "luxury", "affordable", "family-friendly", "pet-friendly",
+        "eco-friendly", "peaceful", "breathtaking views", "outdoor activities", "campfire",
+        "national parks", "unique experience", "unforgettable memories"
+      ],
+      minArguments: 12
+    },
+    {
+      id: "airfryer",
+      name: "AirFryer",
+      accessCode: "STUDENT",
+      scenario: "You are a sales representative at Tesco. You are serving a couple whose daughter is going to study in London and will be living in a student dorm. The mother would like to buy her an AirFryer, but the father is skeptical and prefers more traditional cooking methods. Prepare your arguments to convince the father.",
+      link: "https://www.tesco.com/shop/en-GB/products/330702848?seller=trn:tesco:seller:uuid:85e48ed9-350c-4798-b021-faa4127b47d8",
+      keywords: [
+        "easy to use", "healthy cooking", "fast cooking", "energy-saving", "crispy food", "oil-free",
+        "versatile", "time-saving", "large capacity", "compact design", "easy to clean", "touchscreen",
+        "multiple cooking modes", "affordable", "perfect for families"
+      ],
+      minArguments: 12
+    },
+    {
+      id: "smartwatch",
+      name: "Smartwatch",
+      accessCode: "RETIREMENT",
+      scenario: "You are a sales representative at Tag Heuer. You are meeting with a representative from the works council who is looking for a retirement gift for one of the company's executives. He is interested in watches but hasn't really decided on a brand or model yet. You suggest this model to him. Present your sales pitch.",
+      link: "https://www.tagheuer.com/gb/en/smartwatches/collections/tag-heuer-connected/40-mm/SBT8010.BA0002.html",
+      keywords: [
+        "luxury", "premium design", "Swiss craftsmanship", "prestige", "exclusive", "high performance",
+        "advanced features", "elegant", "durable", "customizable", "fitness tracking", "GPS",
+        "long battery life", "status symbol", "investment quality"
+      ],
+      minArguments: 12
+    },
+    {
+      id: "waymo",
+      name: "Waymo - self-driving car",
+      accessCode: "CARS",
+      scenario: "You are a sales representative at Waymo, a manufacturer of autonomous vehicles in the United States. You are attending a technology trade show and presenting the benefits of your flagship product: the self-driving car, which is already in use in Los Angeles, for example. Your goal is to convince investors to expand the commercialization of these autonomous vehicles.",
+      link: "https://waymo.com/",
+      keywords: [
+        "autonomous driving", "cutting-edge technology", "safety", "convenience", "stress-free travel",
+        "eco-friendly", "reliable", "innovative", "time-saving", "24/7 availability", "smart navigation",
+        "comfortable", "accessible", "futuristic", "efficient"
+      ],
+      minArguments: 12
+    },
+    {
+      id: "fuze",
+      name: "Fuze - Charging station",
+      accessCode: "FUZE",
+      scenario: "You are a sales representative at Fuze. You are attending the Innovation and Technology Fair and presenting the benefits of your flagship product—mobile charging stations. Your goal is to convince municipalities of the value of this product for both residents and tourists.",
+      link: "https://www.chargefuze.com/",
+      keywords: [
+        "wireless charging", "fast charging", "portable", "compact", "convenient",
+        "multi-device compatibility", "lightweight", "travel-friendly", "powerful battery",
+        "sleek design", "reliable", "cable-free", "long-lasting", "easy to use", "essential gadget"
+      ],
+      minArguments: 12
+    }
+  ];
+
+  var student = { first: "", last: "", filiere: "", classe: "" };
+  var roleData = { role: "", customer: "", needs: "", objective: "" };
+  var argumentsList = [ { data: "", benefit: "", argument: "", vocab: "" } ];
+  var currentArgIndex = 0;
+  var selectedProduct = null;
+  var roleStepDone = false;
+
+  function $(id) { return document.getElementById(id); }
+  function show(id) { $(id).classList.remove("hidden"); }
+  function hide(id) { $(id).classList.add("hidden"); }
+
+  function showScreen(id) {
+    var screens = ["screen-home", "screen-teacher", "screen-login", "screen-product-select", "screen-access-code", "screen-app", "screen-rgpd"];
+    for (var i = 0; i < screens.length; i++) {
+      if (screens[i] === id) { show(screens[i]); } else { hide(screens[i]); }
+    }
+  }
+
+  function getMinArgs(product) {
+    if (product.minArguments && product.minArguments > 0) { return product.minArguments; }
+    return DEFAULT_MIN_ARGUMENTS;
+  }
+
+  function isArgComplete(a) {
+    return a.data !== "" && a.benefit !== "" && a.argument !== "";
+  }
+
+  function getStorageKey() {
+    var raw = STORAGE_PREFIX + selectedProduct.id + "_" + student.first + student.last;
+    return raw.replace(/\s+/g, "");
+  }
+
+  function saveProgress() {
+    try {
+      var data = {
+        roleData: roleData,
+        argumentsList: argumentsList,
+        currentArgIndex: currentArgIndex,
+        roleStepDone: roleStepDone
+      };
+      localStorage.setItem(getStorageKey(), JSON.stringify(data));
+    } catch (e) {}
+  }
+
+  function loadProgress() {
+    try {
+      var raw = localStorage.getItem(getStorageKey());
+      if (!raw) { return null; }
+      return JSON.parse(raw);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function clearProgressStorage() {
+    try {
+      localStorage.removeItem(getStorageKey());
+    } catch (e) {}
+  }
+
+  $("btn-student-enter").addEventListener("click", function () {
+    showScreen("screen-login");
+  });
+
+  $("btn-teacher-enter").addEventListener("click", function () {
+    var val = $("teacher-code-input").value.trim();
+    if (val === TEACHER_CODE) {
+      hide("teacher-code-error");
+      renderProductAdminList();
+      showScreen("screen-teacher");
+    } else {
+      show("teacher-code-error");
+    }
+  });
+
+  $("btn-show-rgpd-home").addEventListener("click", function () { showScreen("screen-rgpd"); });
+  $("btn-teacher-back").addEventListener("click", function () { showScreen("screen-home"); });
+  $("btn-close-rgpd").addEventListener("click", function () { showScreen("screen-home"); });
+  $("btn-login-back").addEventListener("click", function () { showScreen("screen-home"); });
+  $("btn-product-back").addEventListener("click", function () { showScreen("screen-login"); });
+  $("btn-access-code-back").addEventListener("click", function () {
+    hide("access-code-error");
+    $("access-code-input").value = "";
+    renderProductSelect();
+    showScreen("screen-product-select");
+  });
+
+  function renderProductAdminList() {
+    var container = $("product-admin-list");
+    container.innerHTML = "";
+    for (var i = 0; i < PRODUCTS.length; i++) {
+      var p = PRODUCTS[i];
+      var card = document.createElement("div");
+      card.className = "product-admin-card";
+      var kw = p.keywords.join(", ");
+      card.innerHTML =
+        "<h3>" + escapeHtml(p.name) + " <span class=\"access-code-badge\">" + escapeHtml(p.accessCode) + "</span></h3>" +
+        "<p><strong>Scenario :</strong> " + escapeHtml(p.scenario) + "</p>" +
+        "<p><strong>Lien :</strong> " + escapeHtml(p.link) + "</p>" +
+        "<p class=\"kw-mini\"><strong>Mots-cles :</strong> " + escapeHtml(kw) + "</p>" +
+        "<p class=\"kw-mini\"><strong>Arguments attendus :</strong> " + getMinArgs(p) + "</p>";
+      container.appendChild(card);
+    }
+  }
+
+  function renderProductSelect() {
+    var grid = $("product-select-grid");
+    grid.innerHTML = "";
+    for (var i = 0; i < PRODUCTS.length; i++) {
+      (function (product) {
+        var card = document.createElement("div");
+        card.className = "product-card";
+        card.innerHTML = "<h3>" + escapeHtml(product.name) + "</h3><p>" + getMinArgs(product) + " arguments attendus</p>";
+        card.addEventListener("click", function () {
+          selectedProduct = product;
+          $("access-code-product-name").textContent = product.name;
+          $("access-code-input").value = "";
+          hide("access-code-error");
+          showScreen("screen-access-code");
+        });
+        grid.appendChild(card);
+      })(PRODUCTS[i]);
+    }
+  }
+
+  $("btn-login-validate").addEventListener("click", function () {
+    var first = $("id-first").value.trim().toUpperCase();
+    var last = $("id-last").value.trim().toUpperCase();
+    var filiere = $("id-filiere").value.trim();
+    var classe = $("id-classe").value.trim();
+
+    if (first.length !== 2 || last.length !== 2 || filiere === "" || classe === "") {
+      show("login-error");
+      return;
+    }
+    hide("login-error");
+    student.first = first;
+    student.last = last;
+    student.filiere = filiere;
+    student.classe = classe;
+
+    renderProductSelect();
+    showScreen("screen-product-select");
+  });
+
+  $("btn-access-code-validate").addEventListener("click", function () {
+    var val = $("access-code-input").value.trim().toUpperCase();
+    if (!selectedProduct || val !== selectedProduct.accessCode.toUpperCase()) {
+      show("access-code-error");
+      return;
+    }
+    hide("access-code-error");
+
+    var saved = loadProgress();
+    if (saved) {
+      roleData = saved.roleData || { role: "", customer: "", needs: "", objective: "" };
+      argumentsList = (saved.argumentsList && saved.argumentsList.length > 0) ?
+        saved.argumentsList : [ { data: "", benefit: "", argument: "", vocab: "" } ];
+      currentArgIndex = saved.currentArgIndex || 0;
+      if (currentArgIndex >= argumentsList.length) { currentArgIndex = 0; }
+      roleStepDone = !!saved.roleStepDone;
+
+      $("role-role").value = roleData.role;
+      $("role-customer").value = roleData.customer;
+      $("role-needs").value = roleData.needs;
+      $("role-objective").value = roleData.objective;
+
+      applyProductToApp();
+      showScreen("screen-app");
+      renderKeywords();
+      show("resume-banner");
+
+      if (roleStepDone) {
+        hide("step-role");
+        show("step-arguments");
+        renderArgumentCard();
+      } else {
+        show("step-role");
+        hide("step-arguments");
+      }
+    } else {
+      resetSession();
+      applyProductToApp();
+      showScreen("screen-app");
+      renderKeywords();
+      hide("resume-banner");
+    }
+  });
+
+  $("btn-clear-progress").addEventListener("click", function () {
+    var confirmed = window.confirm("Es-tu sur de vouloir effacer ta progression et repartir de zero ?");
+    if (!confirmed) { return; }
+    clearProgressStorage();
+    resetSession();
+    hide("resume-banner");
+  });
+
+  function resetSession() {
+    roleData = { role: "", customer: "", needs: "", objective: "" };
+    argumentsList = [ { data: "", benefit: "", argument: "", vocab: "" } ];
+    currentArgIndex = 0;
+    roleStepDone = false;
+    $("role-role").value = "";
+    $("role-customer").value = "";
+    $("role-needs").value = "";
+    $("role-objective").value = "";
+    hide("step-arguments");
+    show("step-role");
+    show("finalize-warning");
+  }
+
+  function applyProductToApp() {
+    $("modal-situation-text").textContent = selectedProduct.scenario;
+    $("btn-open-product-link").href = selectedProduct.link;
+    show("finalize-warning");
+  }
+
+  $("btn-open-situation").addEventListener("click", function () { show("modal-situation"); });
+  $("btn-close-situation").addEventListener("click", function () { hide("modal-situation"); });
+  $("btn-open-keywords").addEventListener("click", function () { show("modal-keywords"); });
+  $("btn-close-keywords").addEventListener("click", function () { hide("modal-keywords"); });
+
+  function renderKeywords() {
+    var container = $("keyword-list");
+    container.innerHTML = "";
+    var kws = selectedProduct.keywords;
+    for (var i = 0; i < kws.length; i++) {
+      var tag = document.createElement("span");
+      tag.className = "keyword-tag";
+      tag.textContent = kws[i];
+      container.appendChild(tag);
+    }
+  }
+
+  function countWords(str) {
+    var trimmed = str.trim();
+    if (trimmed === "") { return 0; }
+    return trimmed.split(/\s+/).length;
+  }
+
+  $("btn-role-validate").addEventListener("click", function () {
+    var role = $("role-role").value.trim();
+    var customer = $("role-customer").value.trim();
+    var needs = $("role-needs").value.trim();
+    var objective = $("role-objective").value.trim();
+
+    if (role === "" || customer === "" || needs === "" || objective === "") {
+      show("role-warning");
+      return;
+    }
+    if (countWords(role) > 5 || countWords(customer) > 5 || countWords(needs) > 5 || countWords(objective) > 5) {
+      show("role-warning");
+      return;
+    }
+
+    hide("role-warning");
+    roleData.role = role;
+    roleData.customer = customer;
+    roleData.needs = needs;
+    roleData.objective = objective;
+    roleStepDone = true;
+    saveProgress();
+
+    hide("step-role");
+    show("step-arguments");
+    renderArgumentCard();
+  });
+
+  $("btn-back-to-role").addEventListener("click", function () {
+    roleStepDone = false;
+    saveProgress();
+    hide("step-arguments");
+    show("step-role");
+  });
+
+  function saveCurrentArgFields() {
+    argumentsList[currentArgIndex].data = $("arg-data").value.trim();
+    argumentsList[currentArgIndex].benefit = $("arg-benefit").value.trim();
+    argumentsList[currentArgIndex].argument = $("arg-argument").value.trim();
+    argumentsList[currentArgIndex].vocab = $("arg-vocab").value.trim();
+  }
+
+  function loadArgFields() {
+    var a = argumentsList[currentArgIndex];
+    $("arg-data").value = a.data;
+    $("arg-benefit").value = a.benefit;
+    $("arg-argument").value = a.argument;
+    $("arg-vocab").value = a.vocab;
+  }
+
+  function countCompleteArguments() {
+    var count = 0;
+    for (var i = 0; i < argumentsList.length; i++) {
+      if (isArgComplete(argumentsList[i])) { count++; }
+    }
+    return count;
+  }
+
+  function renderArgumentCard() {
+    loadArgFields();
+    $("arg-position").textContent = "Argument " + (currentArgIndex + 1) + " / " + argumentsList.length;
+    $("btn-prev-arg").disabled = (currentArgIndex === 0);
+    $("btn-next-arg").disabled = (currentArgIndex === argumentsList.length - 1);
+
+    var completed = countCompleteArguments();
+    var minArgs = getMinArgs(selectedProduct);
+    $("progress-label").textContent = "Arguments completed : " + completed + " / " + minArgs;
+  }
+
+  $("btn-prev-arg").addEventListener("click", function () {
+    saveCurrentArgFields();
+    saveProgress();
+    if (currentArgIndex > 0) { currentArgIndex--; }
+    renderArgumentCard();
+  });
+
+  $("btn-next-arg").addEventListener("click", function () {
+    saveCurrentArgFields();
+    saveProgress();
+    if (currentArgIndex < argumentsList.length - 1) { currentArgIndex++; }
+    renderArgumentCard();
+  });
+
+  $("btn-add-arg").addEventListener("click", function () {
+    saveCurrentArgFields();
+    argumentsList.push({ data: "", benefit: "", argument: "", vocab: "" });
+    currentArgIndex = argumentsList.length - 1;
+    saveProgress();
+    renderArgumentCard();
+  });
+
+  ["arg-data", "arg-benefit", "arg-argument", "arg-vocab"].forEach(function (id) {
+    $(id).addEventListener("input", function () {
+      saveCurrentArgFields();
+      saveProgress();
+      var completed = countCompleteArguments();
+      var minArgs = getMinArgs(selectedProduct);
+      $("progress-label").textContent = "Arguments completed : " + completed + " / " + minArgs;
+    });
+  });
+
+  function downloadPdfNow() {
+    saveCurrentArgFields();
+    saveProgress();
+    buildPrintReport();
+    window.print();
+  }
+
+  $("btn-finalize").addEventListener("click", downloadPdfNow);
+  $("btn-open-pdf").addEventListener("click", downloadPdfNow);
+
+  function buildPrintReport() {
+    var container = $("print-report");
+    container.innerHTML = "";
+
+    var title = document.createElement("h2");
+    title.textContent = selectedProduct.name + " Sales Pitch - Preparation";
+    container.appendChild(title);
+
+    var info = document.createElement("p");
+    info.textContent = "Student ID: " + student.first + "-" + student.last +
+      " | Filiere: " + student.filiere + " | Classe: " + student.classe +
+      " | Product: " + selectedProduct.name;
+    container.appendChild(info);
+
+    var roleSection = document.createElement("div");
+    roleSection.innerHTML =
+      "<p><strong>My role:</strong> " + escapeHtml(roleData.role) + "</p>" +
+      "<p><strong>My customer:</strong> " + escapeHtml(roleData.customer) + "</p>" +
+      "<p><strong>The customer's needs:</strong> " + escapeHtml(roleData.needs) + "</p>" +
+      "<p><strong>My objective:</strong> " + escapeHtml(roleData.objective) + "</p>";
+    container.appendChild(roleSection);
+
+    var argTitle = document.createElement("h3");
+    argTitle.textContent = "Arguments";
+    container.appendChild(argTitle);
+
+    var validArgs = argumentsList.filter(isArgComplete);
+
+    if (validArgs.length === 0) {
+      var emptyNote = document.createElement("p");
+      emptyNote.textContent = "Aucun argument valide saisi pour l'instant.";
+      container.appendChild(emptyNote);
+    }
+
+    for (var i = 0; i < validArgs.length; i++) {
+      var a = validArgs[i];
+      var card = document.createElement("div");
+      card.className = "arg-card";
+      var vocabLine = a.vocab !== "" ? "<p><em>Vocab:</em> " + escapeHtml(a.vocab) + "</p>" : "";
+      card.innerHTML =
+        "<p><strong>Argument " + (i + 1) + "</strong></p>" +
+        "<p><em>Data:</em> " + escapeHtml(a.data) + "</p>" +
+        "<p><em>Customer's benefit:</em> " + escapeHtml(a.benefit) + "</p>" +
+        "<p><em>Commercial argument:</em> " + escapeHtml(a.argument) + "</p>" +
+        vocabLine;
+      container.appendChild(card);
+    }
+  }
+
+  function escapeHtml(str) {
+    var div = document.createElement("div");
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+})();
+</script>
+
+</body>
+</html>
